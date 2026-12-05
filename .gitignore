@@ -1,0 +1,66 @@
+
+# ==========================================================
+# Blindatura anti-leak (05/12/2026)
+# Queste voci stanno QUI, nel repository, e non solo nel
+# .gitignore globale: il globale e' una proprieta' della
+# macchina e non viaggia con il clone.
+# ==========================================================
+
+# --- Agenti AI: permessi, log, memoria, trascritti di sessione ---
+.claude/settings.local.json
+.claude/logs/
+.claude/sessions/
+.claude/todos/
+.claude/shell-snapshots/
+.claude/history.jsonl
+.cursor/
+.aider*
+.gemini/
+.codex/
+.continue/
+.windsurf/
+.mcp.json
+mcp.json
+
+# --- Editor: possono contenere token in "env" o argomenti di debug ---
+.vscode/settings.json
+.vscode/launch.json
+.vscode/tasks.json
+.idea/
+
+# --- Segreti (l'eccezione va DOPO la regola, o non vale) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+id_ecdsa*
+credentials
+credentials.*
+secrets
+secrets.*
+.netrc
+.pgpass
+.htpasswd
+
+# --- Dati, dump e log: spesso contengono segreti negli output ---
+*.log
+*.sql
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Archivi: non leggono .gitignore quando vengono creati ---
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
